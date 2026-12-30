@@ -63,7 +63,9 @@ Run `pipx install git-fzf`
   </dt>
   <dd>
     Interactively choose a branch to switch to. Provide the <code>-r</code> or
-    <code>--remotes</code> flag to choose from remote branches.
+    <code>--remotes</code> flag to choose from remote branches, or the
+    <code>-a</code> or <code>--all</code> flag to choose from both local and
+    remote branches.
   </dd>
 </dl>
 
