@@ -12,7 +12,7 @@ class InteractiveRestoreCommand(InteractiveCommand):
 
     def get_candidates(self):
         return run(
-            "git diff --name-only --relative",
+            "git ls-files --modified :/",
             capture_output=True,
         ).splitlines()
 
