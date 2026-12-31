@@ -19,18 +19,10 @@ class InteractiveSwitchCommand(InteractiveCommand):
         self.parser.set_defaults(remotes=False)
         self.args = self.parser.parse_args()
 
-        self.flags = {
-            "get_candidates": [
-                "--format=%(refname:short)",
-            ],
-        }
-
-        if self.args.remotes:
-            self.flags.get("get_candidates").append("--remotes")
-
     def get_candidates(self):
+        refs = "refs/remotes" if self.args.remotes else "refs/heads"
         return run(
-            f"git branch {' '.join(self.flags.get('get_candidates'))}",
+            "git for-each-ref --format=%(refname:short) " + refs,
             capture_output=True,
         ).splitlines()
 
